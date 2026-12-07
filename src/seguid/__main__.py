@@ -1,3 +1,4 @@
+import re
 from argparse import ArgumentParser
 from argparse import RawDescriptionHelpFormatter
 from seguid import __version__
@@ -51,7 +52,7 @@ parser.add_argument("--form",     type=str, nargs="?", help="Form of checksum to
 args = vars(parser.parse_args())
 
 if args.pop("version"):
-    print(__version__)
+    print(re.match(r"\d+(?:\.\d+)*", __version__).group())
 else:
     form = args.pop("form")
     if form == None:
