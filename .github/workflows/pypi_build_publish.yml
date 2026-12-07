@@ -1,12 +1,24 @@
 name: Build for PyPI
-on: workflow_dispatch
+on:
+  release:
+    types: [published]
 jobs:
   build:
     runs-on: ubuntu-latest
+    if: github.event.release.target_commitish == 'main'
     steps:
-      - uses: actions/checkout@v3
-      - name: Build and publish to PyPI
-        uses: JRubics/poetry-publish@v1.16
+      - uses: actions/checkout@v7.0.1
         with:
-          pypi_token: ${{ secrets.SEGUID_PYPI_TOKEN }}
-          plugins: "poetry-dynamic-versioning[plugin]"
+          fetch-depth: 0
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Set package version from release tag
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: uv version --frozen -- "${RELEASE_TAG#v}"
+      - name: Build distributions
+        run: uv build
+      - name: Publish to PyPI
+        env:
+          UV_PUBLISH_TOKEN: ${{ secrets.SEGUID_PYPI_TOKEN }}
+        run: uv publish
