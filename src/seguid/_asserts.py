@@ -22,7 +22,8 @@ def assert_in_alphabet(seq: str, alphabet: set):
     if len(seq) == 0:
         return
 
-    unknown = set(c for c in seq if c not in (k for k in alphabet))
+    # Assert that all symbols in seq are in the alphabet
+    unknown = set(seq).difference(alphabet)
 
     if unknown:
         missing = " ".join(unknown)
