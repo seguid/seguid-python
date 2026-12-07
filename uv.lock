@@ -576,7 +576,6 @@ wheels = [
 
 [[package]]
 name = "seguid"
-version = "0.2.1"
 source = { editable = "." }
 dependencies = [
     { name = "setuptools", version = "59.6.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.7'" },

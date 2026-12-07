@@ -1,6 +1,6 @@
 [project]
 name = "seguid"
-version = "0.2.1"
+dynamic = ["version"]
 description = "Sequence Globally Unique Identifier (SEGUID) Checksums for Linear, Circular, Single-Stranded and Double-Stranded Biological Sequences"
 authors = [
   { name = "Bjorn Johansson", email = "bjornjobb@gmail.com" },
@@ -28,5 +28,11 @@ Repository = "https://github.com/seguid/seguid-python"
 "Bug Tracker" = "https://github.com/seguid/seguid-python/issues"
 
 [build-system]
-requires = ["flit_core>=3.11,<4"]
-build-backend = "flit_core.buildapi"
+requires = ["hatchling", "hatch-vcs"]
+build-backend = "hatchling.build"
+
+[tool.hatch.version]
+source = "vcs"
+
+[tool.uv]
+cache-keys = [{ file = "pyproject.toml" }, { git = { commit = true, tags = true } }]
