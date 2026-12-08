@@ -5,6 +5,9 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     if: github.event.release.target_commitish == 'main'
     steps:
       - uses: actions/checkout@v7.0.1
@@ -15,6 +18,4 @@ jobs:
       - name: Build distributions
         run: uv build
       - name: Publish to PyPI
-        env:
-          UV_PUBLISH_TOKEN: ${{ secrets.SEGUID_PYPI_TOKEN }}
         run: uv publish
