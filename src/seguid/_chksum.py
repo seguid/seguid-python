@@ -242,7 +242,6 @@ def cdseguid(
     assert watson, "Watson sequence must not be empty"
     assert crick, "Crick sequence must not be empty"
     assert len(watson) == len(crick)
-    assert_complementary(watson, crick, alphabet=alphabet)
 
     amount_watson = _min_rotation(watson)
     watson_min = rotate(watson, amount=amount_watson)
