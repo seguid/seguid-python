@@ -7,8 +7,7 @@
 
 # SEGUID v2: Checksums for Linear, Circular, Single- and Double-Stranded Biological Sequences
 
-This Python package, **seguid**, implements SEGUID v2 together with
-the original SEGUID algorithm.
+This Python package, **seguid**, implements SEGUID v2 together with the original SEGUID algorithm.
 
 
 ## Example
